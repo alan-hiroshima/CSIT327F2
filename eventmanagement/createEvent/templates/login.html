@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+</head>
+<body>
+    <div>
+        {% if msg != '' %}
+            {{ msg }}
+        {% endif %}
+    </div>
+    <form method="post">
+        {% csrf_token %}
+        <pre>
+            <input type="text" name="username" placeholder="Username">
+            <input type="password" name="password" placeholder="Password">
+            <input type="submit" name="login">
+        </pre>
+    </form>
+</body>
+</html>

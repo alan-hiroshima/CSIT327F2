@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+</head>
+<body>
+    <h1>Student Event System</h1>
+    {% if request.session.username != '' and request.session.type == 'S' %}
+        <a href="{% url 'registration:edit_profile' %}">Edit Profile</a>
+        <a href="{% url 'registration:display_events' %}">Registered Events</a>
+        <a href="{% url 'registration:logoff' %}">Log Off</a>
+
+    {% elif request.session.username != '' and request.session.type == 'T' %}
+        <a href="{% url 'registration:edit_profile' %}">Edit Profile</a>
+        <a href="{% url 'registration:create_event' %}">Add New Event</a>
+        <a href="{% url 'registration:logoff' %}">Log Off</a>
+
+    {% else %}
+        <a href="{% url 'registration:login' %}">Log In</a>
+        <a href="{% url 'registration:create_student' %}">Add New Student</a>
+    <a href="{% url 'registration:create_teacher' %}">Add New Teacher</a>
+
+    {% endif %}
+</body>
+</html>

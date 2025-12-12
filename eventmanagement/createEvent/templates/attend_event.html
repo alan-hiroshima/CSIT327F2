@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Attend Event</title>
+</head>
+<body>
+    <h1>Attend Event</h1>
+    <h2>{{ event.eventTitle }}</h2>
+    <p>Date: {{ event.dateofevent }}</p>
+    <form method="post">
+        {% csrf_token %}
+        <label for="status">Status:</label>
+        <select name="status" id="status">
+            <option value="1">Attending</option>
+            <option value="0">Not Attending</option>
+        </select>
+        {{ error }}
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>
